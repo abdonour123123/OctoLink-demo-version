@@ -1,0 +1,56 @@
+:root {
+  /* Brand Colors */
+  --primary: #0f4c81;
+  --secondary: #3aa6ff;
+  --accent-1: #7b61ff;
+  --accent-2: #00d4a3;
+  --accent-cta: #fbc600;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafafa;
+  color: #333;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+}
+
+/* Sample content class to visualize page scroll */
+.content {
+  min-height: 200vh;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.content h1 {
+  font-size: 48px;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.content p {
+  font-size: 18px;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}

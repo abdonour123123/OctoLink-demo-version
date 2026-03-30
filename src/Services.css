@@ -1,0 +1,193 @@
+.services-section {
+  padding: 80px 40px;
+  background-color: #fcfcfc;
+  /* very light background to match image */
+  font-family: 'Inter', sans-serif;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1e40af;
+  /* dark color matching SERVICES title */
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.services-content {
+  display: flex;
+  gap: 60px;
+}
+
+/* Left Navigation List */
+.services-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 0 0 380px;
+  /* specific width for left side */
+}
+
+.service-tab {
+  background-color: #fff;
+  padding: 24px 30px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1e40af;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  /* shadow for floating look */
+  border-radius: 4px;
+  /* subtle rounding if any */
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.service-tab::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #1e40af, #3b82f6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+/* HOVER EFFECT & ACTIVE STATE */
+.service-tab:hover,
+.service-tab.active {
+  color: #ffffff;
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+.service-tab:hover::before,
+.service-tab.active::before {
+  transform: scaleX(1);
+}
+
+/* Right Content Area */
+.services-details {
+  flex: 1;
+  padding-top: 10px;
+  position: relative;
+}
+
+.tech-stack {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.service-list li {
+  font-size: 16px;
+  color: #0f172a;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.service-list li .arrow {
+  color: #3b82f6;
+  /* Blue arrows */
+  margin-right: 12px;
+  font-weight: 400;
+}
+
+.read-more-btn {
+  background: white;
+  border: 2px solid transparent;
+  color: #1e40af;
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.read-more-btn:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  color: #3b82f6;
+}
+
+/* Floating Graphics (Placeholder for 3D boxes) */
+.floating-graphics {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  /* background: url('placeholder-for-cubes.png') no-repeat right bottom; */
+  /* background-size: contain; */
+}
+
+@media (max-width: 900px) {
+  .services-section {
+    padding: 60px 30px;
+  }
+  .services-title {
+    font-size: 2.5rem;
+    text-align: center;
+  }
+  .services-content {
+    flex-direction: column;
+  }
+
+  .services-nav {
+    flex: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .service-tab {
+    flex: 1;
+    min-width: 150px;
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 50px 20px;
+  }
+  .services-title {
+    font-size: 2rem;
+  }
+  .services-nav {
+    flex-direction: column;
+  }
+  .service-tab {
+    width: 100%;
+  }
+  .service-list li {
+    font-size: 15px;
+  }
+}

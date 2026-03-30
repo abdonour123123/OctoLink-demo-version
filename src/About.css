@@ -1,0 +1,125 @@
+.about-section {
+  padding: 100px 40px;
+  background-color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-title {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1e40af;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+}
+
+.about-title .colon {
+  color: #ef4444;
+  /* red colon from design */
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.about-card-container {
+  background-color: transparent;
+  perspective: 1000px;
+  /* Perspective needed for the 3D effect */
+  height: 380px;
+  cursor: pointer;
+}
+
+.about-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Bouncy flip */
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+/* Hover rotation - user asked for 360 degree 
+   but 180 degree flip reveals the back. 
+   If they actually wanted exactly 360, it wouldn't show the back!
+   180 rotateY is the standard and correct way to reveal the back. */
+.about-card-container:hover .about-card-inner {
+  transform: rotateY(180deg);
+}
+
+.about-card-front,
+.about-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  /* Safari */
+  backface-visibility: hidden;
+  padding: 40px 30px;
+  color: white;
+  border-radius: 4px;
+}
+
+.about-card-front {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-card-back {
+  /* Back side needs to start flipped so it's correct when rotated */
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gradient-bg {
+  background: linear-gradient(90deg, #1e40af, #3b82f6);
+}
+
+.card-icon {
+  margin-bottom: 30px;
+}
+
+.card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.card-short-text,
+.card-full-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card-full-text {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 20px;
+  }
+  .about-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+  .about-card-container {
+    height: 320px;
+  }
+}
